@@ -1,0 +1,283 @@
+/* 💕 Estilo general */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ffc0cb);
+  background-size: 400% 400%;
+  animation: fondoMovimiento 15s ease infinite;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative; /* Para la lluvia de corazones */
+}
+
+/* 🎆 Animación del fondo mejorada */
+@keyframes fondoMovimiento {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 💝 Contenedor principal */
+.contenedor {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 50px 40px;
+  border-radius: 30px;
+  box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4);
+  animation: aparecer 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  max-width: 450px;
+  width: 90%;
+  z-index: 5;
+}
+
+/* Nuevas animaciones de transición para preguntas */
+.desvanecer-salida {
+  animation: desvanecerSalida 0.5s forwards ease-in-out;
+}
+.desvanecer-entrada {
+  animation: desvanecerEntrada 0.5s forwards ease-in-out;
+}
+
+@keyframes desvanecerSalida {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-20px); }
+}
+
+@keyframes desvanecerEntrada {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: scale(0.9) rotate(-5deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+h1, h2 {
+  color: #ff2d75;
+  font-size: 1.9em;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+}
+
+p {
+  color: #555;
+  font-size: 1.1em;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* 💞 Botones con más estilo */
+.botones {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 50px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+button:hover {
+  transform: scale(1.1) rotate(-3deg);
+  filter: brightness(1.15);
+}
+
+#btnComenzar {
+  background: linear-gradient(135deg, #ff66a3, #ff1493);
+  color: white;
+  box-shadow: 0 5px 20px rgba(255, 20, 147, 0.5);
+}
+
+#btnSi {
+  background: linear-gradient(135deg, #42e695, #38f9d7);
+  color: white;
+  box-shadow: 0 5px 20px rgba(56, 249, 215, 0.6);
+}
+
+#btnNo {
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  box-shadow: 0 5px 15px rgba(255, 117, 140, 0.5);
+  transition: all 0.2s ease; /* Transición suave para el movimiento */
+}
+
+/* 💌 Notificación */
+#notificacion {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 192, 203, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+  animation: aparecerNotif 0.5s ease;
+}
+@keyframes aparecerNotif {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* 💖 Contenido de la notificación */
+.notificacion-contenido {
+  background: #fff;
+  padding: 40px;
+  border-radius: 25px;
+  text-align: center;
+  width: 85%;
+  max-width: 420px;
+  box-shadow: 0 10px 40px rgba(255, 105, 180, 0.6);
+  animation: subir 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(50px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.notificacion-contenido img {
+  width: 180px;
+  margin: 20px 0;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+  animation: aparecerImg 0.6s ease forwards;
+}
+
+@keyframes aparecerImg {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+#btnContinuar {
+  background: linear-gradient(135deg, #ff7eb9, #ff2d75);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+}
+
+/* 🌸 Lluvia de corazones (reemplaza la animación anterior) */
+.corazon {
+  position: fixed;
+  top: -10vh;
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+  animation-name: lluvia;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes lluvia {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* 🌸 Pantalla final */
+#final {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top, #ffb6c1, #ff69b4, #ff1493);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 20;
+  animation: aparecer 1s ease;
+  overflow: hidden;
+}
+
+.final-contenido {
+  text-align: center;
+  color: white;
+  animation: subir 1.5s ease;
+}
+
+.final-texto {
+  font-size: 3em;
+  text-shadow: 0 0 20px #fff, 0 0 40px #ff2d75, 0 0 60px #ff69b4;
+  animation: brillar 2.5s ease-in-out infinite;
+}
+
+.final-subtexto {
+  font-size: 1.5em;
+  margin-top: 20px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+@keyframes brillar {
+  0%, 100% {
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff2d75, 0 0 60px #ff69b4;
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 30px #fff, 0 0 50px #ffb6c1, 0 0 70px #ff69b4;
+    transform: scale(1.05);
+  }
+}
+
+/* ... (todo tu CSS anterior se mantiene igual hasta el body) ... */
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ffc0cb);
+  background-size: 400% 400%;
+  animation: fondoMovimiento 15s ease infinite;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  /* --- NUEVO: El cursor de corazón --- */
+  cursor: url('corazon_cursor.png'), auto;
+}
+
+/* --- NUEVO: Estilo para el campo de texto del nombre --- */
+#nombreInput {
+  width: 80%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 2px solid #ffc0cb;
+  border-radius: 50px;
+  text-align: center;
+  font-size: 1.1em;
+  color: #555;
+}
+#nombreInput:focus {
+  outline: none;
+  border-color: #ff69b4;
+  box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+}
+
+/* Asegúrate que los botones también tengan el cursor personalizado */
+button {
+  cursor: url('corazon_cursor.png'), auto;
+  /* ... resto de estilos del botón ... */
+}
+
+
+/* ... (El resto de tu CSS se mantiene exactamente igual) ... */

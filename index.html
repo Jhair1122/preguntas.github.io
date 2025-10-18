@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Un Mensaje para Ti 💘</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="portada">
+  <div class="contenedor" id="contenedorInicio">
+    <h1>💖 Unas preguntas especiales... 💖</h1>
+    <p>Pero primero, dime el nombre de la personita más increíble del mundo 😳</p>
+    <input type="text" id="nombreInput" placeholder="Escribe su nombre aquí...">
+    <button id="btnComenzar">Comenzar 💌</button>
+  </div>
+
+  <script>
+    const nombreInput = document.getElementById("nombreInput");
+    const btnComenzar = document.getElementById("btnComenzar");
+
+    // Habilitar el botón solo si hay texto
+    nombreInput.addEventListener("keyup", () => {
+      btnComenzar.disabled = !nombreInput.value.trim();
+    });
+
+    btnComenzar.addEventListener("click", () => {
+      const nombre = nombreInput.value.trim();
+      if (nombre) {
+        // Guardamos el nombre en el navegador para usarlo en la otra página
+        localStorage.setItem("nombreAmor", nombre);
+        window.location.href = "preguntas.html";
+      }
+    });
+  </script>
+</body>
+</html>
